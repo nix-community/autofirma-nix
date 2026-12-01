@@ -66,6 +66,12 @@
           ${jmulticard.groupId} = jmulticard.finalVersion;
           "es.gob.afirma" = srcVersion;
           "org.java-websocket" = "1.6.0";
+
+          # REVIEW:
+          # afirma-crypto-cipher2/pom.xml pins org.json to 20231013, but other components depend on 20240303
+          # - Drop when/if upstream fixes this discrepancy
+          # - Bump to the most recent version used by any component
+          "org.json" = "20240303";
         };
         # Drop server modules that are not needed in the build.
         removeProfileModules = {
