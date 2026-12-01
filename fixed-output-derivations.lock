@@ -8,7 +8,7 @@
     "fod": "autofirma.clienteafirma.dependencies.clienteafirma-external.dependencyFOD"
   },
   "autofirma.clienteafirma": {
-    "hash": "sha256-niw8sAD/5hFwRCnGsY+gGKIBxatDBzv19u902w7pM3Y=",
+    "hash": "sha256-AyWiWFWavG3QP50XCIEjdgPrNnow+J8QxrqynQ4O3Ds=",
     "dependencies": [
       "autofirma.clienteafirma.dependencies.jmulticard",
       "autofirma.clienteafirma.dependencies.clienteafirma-external"
