@@ -33,7 +33,6 @@
 
     patches =
       [
-        ./patches/clienteafirma/pr-367.patch
         ./patches/clienteafirma/etc_config.patch
         ./patches/clienteafirma/aarch64_elf.patch  # Until https://github.com/ctt-gob-es/clienteafirma/pull/435 gets merged
         ./patches/clienteafirma/fix_nss_secretkey_entries.patch  # Backport of https://github.com/ctt-gob-es/clienteafirma/pull/561 (fixes #559)
@@ -67,6 +66,12 @@
           ${jmulticard.groupId} = jmulticard.finalVersion;
           "es.gob.afirma" = srcVersion;
           "org.java-websocket" = "1.6.0";
+
+          # REVIEW:
+          # afirma-crypto-cipher2/pom.xml pins org.json to 20231013, but other components depend on 20240303
+          # - Drop when/if upstream fixes this discrepancy
+          # - Bump to the most recent version used by any component
+          "org.json" = "20240303";
         };
         # Drop server modules that are not needed in the build.
         removeProfileModules = {
@@ -130,10 +135,10 @@
       # needed in the install profile.  We delete them later.
       # dependency:list records the exact resolved versions (including
       # transitive ones) so update-fixed-output-derivations can capture them.
-      # It runs inline with install/go-offline so reactor siblings resolve; the
+      # It runs inline with install/package so reactor siblings resolve; the
       # list is read from stdout because -DoutputFile drops modules in a reactor.
       mvn install dependency:list -Dmaven.repo.local=$out/.m2/repository -DskipTests -Denv=dev | tee /dev/stderr | grep -E ':[a-zA-Z0-9._-]+:jar:[a-zA-Z0-9._-]+:(compile|runtime|test|provided)' > $out/resolved-dependencies.txt
-      mvn dependency:go-offline dependency:list -Dmaven.repo.local=$out/.m2/repository -DskipTests -Denv=install | tee /dev/stderr | grep -E ':[a-zA-Z0-9._-]+:jar:[a-zA-Z0-9._-]+:(compile|runtime|test|provided)' >> $out/resolved-dependencies.txt
+      mvn package dependency:go-offline dependency:list -Dmaven.repo.local=$out/.m2/repository -DskipTests -Denv=install | tee /dev/stderr | grep -E ':[a-zA-Z0-9._-]+:jar:[a-zA-Z0-9._-]+:(compile|runtime|test|provided)' >> $out/resolved-dependencies.txt
 
       runHook postBuild
     '';
