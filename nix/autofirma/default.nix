@@ -129,10 +129,10 @@
       # needed in the install profile.  We delete them later.
       # dependency:list records the exact resolved versions (including
       # transitive ones) so update-fixed-output-derivations can capture them.
-      # It runs inline with install/go-offline so reactor siblings resolve; the
+      # It runs inline with install/package so reactor siblings resolve; the
       # list is read from stdout because -DoutputFile drops modules in a reactor.
       mvn install dependency:list -Dmaven.repo.local=$out/.m2/repository -DskipTests -Denv=dev | tee /dev/stderr | grep -E ':[a-zA-Z0-9._-]+:jar:[a-zA-Z0-9._-]+:(compile|runtime|test|provided)' > $out/resolved-dependencies.txt
-      mvn dependency:go-offline dependency:list -Dmaven.repo.local=$out/.m2/repository -DskipTests -Denv=install | tee /dev/stderr | grep -E ':[a-zA-Z0-9._-]+:jar:[a-zA-Z0-9._-]+:(compile|runtime|test|provided)' >> $out/resolved-dependencies.txt
+      mvn package dependency:go-offline dependency:list -Dmaven.repo.local=$out/.m2/repository -DskipTests -Denv=install | tee /dev/stderr | grep -E ':[a-zA-Z0-9._-]+:jar:[a-zA-Z0-9._-]+:(compile|runtime|test|provided)' >> $out/resolved-dependencies.txt
 
       runHook postBuild
     '';
