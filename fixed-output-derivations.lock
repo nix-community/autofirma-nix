@@ -1,12 +1,12 @@
 {
   "autofirma.clienteafirma.dependencies.jmulticard": {
-    "hash": "sha256-ZiY0n620X9cZw/3VNjbNC8LcQPdcLxiou21HihO1Hyc="
+    "hash": "sha256-bqwGV1PBnIiZFuf/svzLz4IL3uMD0/9604P2V9h/BXI="
   },
   "autofirma.clienteafirma.dependencies.clienteafirma-external": {
-    "hash": "sha256-V+UIfsz1jFwQShzPfoWcCMDnvbnD/5M/gAjh/bDtPCg="
+    "hash": "sha256-TDjsr/jJcB5fURb7EyZovkkFJlOdahxDvGG6hRCXsGA="
   },
   "autofirma.clienteafirma": {
-    "hash": "sha256-B1ZIrL8zxCWcJwqSFusJXC39iRu5NFstcG31o0LuE28=",
+    "hash": "sha256-TiOXPFP1eqwQs2UCM9dN9iEf9JubhozqU9eii/5UzL0=",
     "dependencies": [
       "autofirma.clienteafirma.dependencies.jmulticard",
       "autofirma.clienteafirma.dependencies.clienteafirma-external"
